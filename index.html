@@ -1676,7 +1676,7 @@
 <!--TD-PATCH:CSS-START--><style id="td-patch-style">
 #tekrar-denetleyici{--td-bg:var(--bg-input,#0a0d16);--td-surface:var(--bg-container,#121624);--td-border:var(--border-color,#2a3350);--td-border2:var(--border-container,#1c2438);--td-text:var(--text-input,#eef1f8);--td-dim:var(--text-main,#9aa3b8);--td-head:var(--text-heading,#ffffff);--td-accent:var(--accent-color,#d4af37);}
 #tekrar-denetleyici h3{color:var(--td-head);font-size:14px;margin:0 0 8px;letter-spacing:1px;text-transform:uppercase;border-left:3px solid var(--td-accent);padding-left:12px;font-weight:600;}
-#tekrar-denetleyici .td-sub{font-size:12px;color:var(--td-dim);margin:0 0 18px;line-height:1.6;}
+#tekrar-denetleyici .td-sub{font-size:12px;color:var(--td-dim);margin:0 0 16px;line-height:1.6;}
 #tekrar-denetleyici .td-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
 #tekrar-denetleyici .td-col{min-width:0;}
 #tekrar-denetleyici .td-col-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:11.5px;font-weight:700;letter-spacing:1px;color:var(--td-head);text-transform:uppercase;}
@@ -1700,10 +1700,7 @@
 #tekrar-denetleyici .td-track::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--td-dim);transition:all .2s;}
 #tekrar-denetleyici .td-switch input:checked + .td-track{background:var(--td-accent);}
 #tekrar-denetleyici .td-switch input:checked + .td-track::after{left:16px;background:#14100a;}
-#tekrar-denetleyici .td-switch input:checked ~ span:last-child{color:var(--td-head);}
-#tekrar-denetleyici .td-select{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--td-dim);white-space:nowrap;}
-#tekrar-denetleyici .td-select select{background:var(--td-surface);color:var(--td-text);border:1px solid var(--td-border);border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;outline:none;font-family:inherit;}
-#tekrar-denetleyici .td-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+#tekrar-denetleyici .td-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
 #tekrar-denetleyici .td-stat{background:var(--td-bg);border:1px solid var(--td-border2);border-radius:10px;padding:12px 14px;}
 #tekrar-denetleyici .td-stat-l{font-size:8.5px;font-weight:800;letter-spacing:1.5px;color:var(--td-dim);margin-bottom:5px;}
 #tekrar-denetleyici .td-stat-v{font-size:22px;font-weight:800;color:var(--td-head);line-height:1.1;}
@@ -1711,42 +1708,41 @@
 #tekrar-denetleyici .td-legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;font-size:10.5px;color:var(--td-dim);}
 #tekrar-denetleyici .td-lg{display:inline-flex;align-items:center;gap:6px;}
 #tekrar-denetleyici .td-dot{width:10px;height:10px;border-radius:3px;display:inline-block;}
-#tekrar-denetleyici .td-dot-word{background:rgba(251,191,36,.85);}
-#tekrar-denetleyici .td-dot-phrase{background:rgba(255,107,53,.9);}
-#tekrar-denetleyici .td-dot-sentence{background:rgba(255,51,102,.9);}
 #tekrar-denetleyici .td-dot-cross{background:rgba(167,139,250,.95);}
+#tekrar-denetleyici .td-dot-word{background:rgba(251,191,36,.85);}
+#tekrar-denetleyici .td-dot-rep{background:rgba(255,51,102,.9);}
 #tekrar-denetleyici .td-view{background:var(--td-bg);border:1px dashed var(--td-border);border-radius:8px;padding:14px;font-size:13px;line-height:1.8;color:var(--td-text);min-height:140px;max-height:340px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;}
 #tekrar-denetleyici .td-empty{color:var(--td-dim);opacity:.55;font-style:italic;font-size:12px;}
 #tekrar-denetleyici .td-mk{border-radius:4px;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
 #tekrar-denetleyici .td-mk-word{background:rgba(251,191,36,.22);box-shadow:inset 0 -2px 0 rgba(251,191,36,.9);}
-#tekrar-denetleyici .td-mk-phrase{background:rgba(255,107,53,.24);box-shadow:inset 0 -2px 0 rgba(255,107,53,.95);}
-#tekrar-denetleyici .td-mk-sentence{background:rgba(255,51,102,.22);box-shadow:inset 0 -2px 0 rgba(255,51,102,.95);}
+#tekrar-denetleyici .td-mk-rep{background:rgba(255,51,102,.20);box-shadow:inset 0 -2px 0 rgba(255,51,102,.95);}
 #tekrar-denetleyici .td-mk-cross{background:rgba(167,139,250,.26);box-shadow:inset 0 -2px 0 rgba(167,139,250,1);}
-#tekrar-denetleyici .td-mk-cross-sentence{background:rgba(167,139,250,.36);box-shadow:inset 0 -2px 0 rgba(167,139,250,1);}
+#tekrar-denetleyici .td-mk-num{background:rgba(167,139,250,.40);box-shadow:inset 0 -2px 0 rgba(167,139,250,1);font-weight:700;}
 #tekrar-denetleyici .td-pulse{animation:tdPulse .55s ease 3;}
 @keyframes tdPulse{0%,100%{filter:none}50%{filter:brightness(1.7)}}
 #tekrar-denetleyici .td-lists{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
 #tekrar-denetleyici .td-list{background:var(--td-bg);border:1px solid var(--td-border2);border-radius:10px;overflow:hidden;}
 #tekrar-denetleyici .td-list-h{display:flex;align-items:center;gap:8px;padding:10px 13px;font-size:9.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--td-border2);}
 #tekrar-denetleyici .td-list-h b{margin-left:auto;font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(127,127,127,.12);}
-#tekrar-denetleyici .td-lh-word{color:#fbbf24;}#tekrar-denetleyici .td-lh-phrase{color:#ff6b35;}
-#tekrar-denetleyici .td-lh-sentence{color:#ff3366;}#tekrar-denetleyici .td-lh-cross{color:#a78bfa;}
-#tekrar-denetleyici .td-list-b{max-height:200px;overflow-y:auto;padding:6px;}
+#tekrar-denetleyici .td-lh-cross{color:#a78bfa;}
+#tekrar-denetleyici .td-lh-rep{color:#fbbf24;}
+#tekrar-denetleyici .td-list-b{max-height:240px;overflow-y:auto;padding:6px;}
 #tekrar-denetleyici .td-list-empty{padding:14px;text-align:center;font-size:11px;color:var(--td-dim);opacity:.55;font-style:italic;}
 #tekrar-denetleyici .td-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:7px;padding:7px 9px;cursor:pointer;font-family:inherit;transition:all .15s;color:var(--td-text);}
 #tekrar-denetleyici .td-item:hover{background:rgba(127,127,127,.08);border-color:var(--td-border);}
+#tekrar-denetleyici .td-tc{flex-shrink:0;font-size:7.5px;font-weight:800;letter-spacing:.8px;padding:2px 6px;border-radius:5px;}
+#tekrar-denetleyici .tc-num{background:rgba(167,139,250,.3);color:#c4b5fd;}
+#tekrar-denetleyici .tc-cross{background:rgba(167,139,250,.14);color:#a78bfa;}
+#tekrar-denetleyici .tc-word{background:rgba(251,191,36,.14);color:#fbbf24;}
+#tekrar-denetleyici .tc-rep{background:rgba(255,51,102,.14);color:#ff3366;}
 #tekrar-denetleyici .td-item-label{flex:1;font-size:11.5px;line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
-#tekrar-denetleyici .td-item-count{flex-shrink:0;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.3px;}
-#tekrar-denetleyici .td-item-word .td-item-count{background:rgba(251,191,36,.14);color:#fbbf24;}
-#tekrar-denetleyici .td-item-phrase .td-item-count{background:rgba(255,107,53,.14);color:#ff6b35;}
-#tekrar-denetleyici .td-item-sentence .td-item-count{background:rgba(255,51,102,.14);color:#ff3366;}
-#tekrar-denetleyici .td-item-cross .td-item-count{background:rgba(167,139,250,.16);color:#a78bfa;}
+#tekrar-denetleyici .td-item-count{flex-shrink:0;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.3px;background:rgba(127,127,127,.12);color:var(--td-dim);}
 #tekrar-denetleyici .td-input::-webkit-scrollbar,#tekrar-denetleyici .td-view::-webkit-scrollbar,#tekrar-denetleyici .td-list-b::-webkit-scrollbar{width:7px;}
 #tekrar-denetleyici .td-input::-webkit-scrollbar-track,#tekrar-denetleyici .td-view::-webkit-scrollbar-track,#tekrar-denetleyici .td-list-b::-webkit-scrollbar-track{background:transparent;}
 #tekrar-denetleyici .td-input::-webkit-scrollbar-thumb,#tekrar-denetleyici .td-view::-webkit-scrollbar-thumb,#tekrar-denetleyici .td-list-b::-webkit-scrollbar-thumb{background:var(--td-border);border-radius:6px;}
 #tekrar-denetleyici .td-input::-webkit-scrollbar-thumb:hover,#tekrar-denetleyici .td-view::-webkit-scrollbar-thumb:hover,#tekrar-denetleyici .td-list-b::-webkit-scrollbar-thumb:hover{background:var(--td-accent);}
 #tekrar-denetleyici .td-input,#tekrar-denetleyici .td-view,#tekrar-denetleyici .td-list-b{scrollbar-width:thin;scrollbar-color:var(--td-border) transparent;}
-@media(max-width:760px){#tekrar-denetleyici .td-grid{grid-template-columns:1fr;}#tekrar-denetleyici .td-stats{grid-template-columns:1fr 1fr;}#tekrar-denetleyici .td-lists{grid-template-columns:1fr;}}
+@media(max-width:760px){#tekrar-denetleyici .td-grid{grid-template-columns:1fr;}#tekrar-denetleyici .td-stats{grid-template-columns:1fr;}#tekrar-denetleyici .td-lists{grid-template-columns:1fr;}}
 </style><!--TD-PATCH:CSS-END-->
 </head>
 <body>
@@ -1878,7 +1874,7 @@
         <button class="tab-btn active" onclick="openTab(0)">🧹 Boşluk Temizleyici</button>
         <button class="tab-btn" onclick="openTab(1)">✍️ Yazım Düzenleyici</button>
 <!--TD-PATCH:BTN-START--><button class="tab-btn" onclick="openTab(2)">🔁 Tekrar Denetleyici</button><!--TD-PATCH:BTN-END-->
-    </div>
+</div>
 
     <div class="container">
         <div class="tab-content active">
@@ -1897,8 +1893,8 @@
         </div>
 <!--TD-PATCH:CONTENT-START-->
 <div class="tab-content" id="tekrar-denetleyici">
-<h3>🔁 Tekrar Denetleyici — Açıklama Doğrulama</h3>
-<p class="td-sub">Yeni ve mevcut ürün açıklamalarını yapıştır; tekrarlı kelime, öbek ve cümleler anında renkli işaretlenir. Mor işaretler iki açıklamada ortak olan içeriktir.</p>
+<h3>🔁 Tekrar Denetleyici</h3>
+<p class="td-sub">İki açıklamayı yapıştır; ortak her içerik — ISBN, sayfa sayısı, yıl, isimler dahil — mor, aynı metindeki tekrarlar sarı/kırmızı işaretlenir. Birebir aynı olması gerekmez.</p>
 <div class="td-grid">
 <div class="td-col"><div class="td-col-head"><span class="td-tag td-tag-new">YENİ</span><span>Ürün Açıklaması</span><span class="td-mini" id="td-meta-new">0 kelime</span></div>
 <div id="td-input-new" class="td-input" contenteditable="true" data-ph="Yeni ürün açıklamasını buraya yapıştır…"></div></div>
@@ -1906,44 +1902,33 @@
 <div id="td-input-old" class="td-input" contenteditable="true" data-ph="Mevcut ürün açıklamasını buraya yapıştır…"></div></div>
 </div>
 <div class="td-toolbar">
-<button type="button" id="td-run" class="td-btn td-btn-primary">🔍 Tekrarları Bul</button>
+<button type="button" id="td-run" class="td-btn td-btn-primary">🔍 Karşılaştır</button>
 <button type="button" id="td-clear" class="td-btn">Sil</button>
-<button type="button" id="td-report" class="td-btn">📋 Raporu Kopyala</button>
+<button type="button" id="td-report" class="td-btn">📋 Rapor</button>
 <span class="td-sep"></span>
-<label class="td-switch"><input type="checkbox" id="td-t-words" checked><span class="td-track"></span><span>Kelime</span></label>
-<label class="td-switch"><input type="checkbox" id="td-t-phrases" checked><span class="td-track"></span><span>Öbek</span></label>
-<label class="td-switch"><input type="checkbox" id="td-t-sentences" checked><span class="td-track"></span><span>Cümle</span></label>
-<label class="td-switch"><input type="checkbox" id="td-t-cross" checked><span class="td-track"></span><span>Çapraz</span></label>
 <label class="td-switch"><input type="checkbox" id="td-t-stop" checked><span class="td-track"></span><span>Bağlaçları yoksay</span></label>
-<span class="td-sep"></span>
-<label class="td-select">En az <select id="td-minlen"><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option></select> harf</label>
-<label class="td-select">Kelime ≥ <select id="td-mincount"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select> kez</label>
 </div>
 <div class="td-stats">
 <div class="td-stat"><div class="td-stat-l">YENİ AÇIKLAMA</div><div class="td-stat-v" id="td-s-new">0</div><div class="td-stat-s" id="td-s-new-sub">kelime</div></div>
 <div class="td-stat"><div class="td-stat-l">MEVCUT AÇIKLAMA</div><div class="td-stat-v" id="td-s-old">0</div><div class="td-stat-s" id="td-s-old-sub">kelime</div></div>
-<div class="td-stat"><div class="td-stat-l">TEKRAR GRUBU</div><div class="td-stat-v" id="td-s-groups">0</div><div class="td-stat-s" id="td-s-groups-sub">—</div></div>
-<div class="td-stat"><div class="td-stat-l">DURUM</div><div class="td-stat-v" id="td-s-risk">—</div><div class="td-stat-s" id="td-s-risk-sub">metin bekleniyor</div></div>
+<div class="td-stat"><div class="td-stat-l">SONUÇ</div><div class="td-stat-v" id="td-s-res">—</div><div class="td-stat-s" id="td-s-res-sub">metin bekleniyor</div></div>
 </div>
 <div class="td-legend">
+<span class="td-lg"><i class="td-dot td-dot-cross"></i>İki metinde ortak (sayılar kalın)</span>
 <span class="td-lg"><i class="td-dot td-dot-word"></i>Tekrarlı kelime</span>
-<span class="td-lg"><i class="td-dot td-dot-phrase"></i>Tekrarlı öbek</span>
-<span class="td-lg"><i class="td-dot td-dot-sentence"></i>Tekrarlı cümle</span>
-<span class="td-lg"><i class="td-dot td-dot-cross"></i>İki metinde ortak</span>
+<span class="td-lg"><i class="td-dot td-dot-rep"></i>Tekrarlı öbek / cümle</span>
 </div>
 <div class="td-grid">
 <div class="td-col"><div class="td-col-head"><span class="td-tag td-tag-new">YENİ</span><span>İşaretli Görünüm</span><span class="td-mini" id="td-flag-new"></span></div><div id="td-view-new" class="td-view"></div></div>
 <div class="td-col"><div class="td-col-head"><span class="td-tag td-tag-old">MEVCUT</span><span>İşaretli Görünüm</span><span class="td-mini" id="td-flag-old"></span></div><div id="td-view-old" class="td-view"></div></div>
 </div>
 <div class="td-lists">
-<div class="td-list"><div class="td-list-h td-lh-word">🔤 Tekrarlı Kelimeler <b id="td-c-words">0</b></div><div class="td-list-b" id="td-list-words"></div></div>
-<div class="td-list"><div class="td-list-h td-lh-phrase">🧩 Tekrarlı Öbekler <b id="td-c-phrases">0</b></div><div class="td-list-b" id="td-list-phrases"></div></div>
-<div class="td-list"><div class="td-list-h td-lh-sentence">📕 Tekrarlı Cümleler <b id="td-c-sentences">0</b></div><div class="td-list-b" id="td-list-sentences"></div></div>
 <div class="td-list"><div class="td-list-h td-lh-cross">🔀 İki Metinde Ortak <b id="td-c-cross">0</b></div><div class="td-list-b" id="td-list-cross"></div></div>
+<div class="td-list"><div class="td-list-h td-lh-rep">🔁 Aynı Metinde Tekrar <b id="td-c-rep">0</b></div><div class="td-list-b" id="td-list-rep"></div></div>
 </div>
 </div>
 <!--TD-PATCH:CONTENT-END-->
-    </div>
+</div>
 
     <!-- MÜZİK ÇALAR -->
     <div id="cyber-audio-player" class="tengri-player">
@@ -12345,7 +12330,7 @@ window.fetch=function(url,opts){
   var $=function(id){return document.getElementById(id);};
   var stopSet={};
   ('ve ile bir bu şu o için gibi ama fakat de da ki mi mı mu mü ne her çok daha en olan olarak kadar sonra önce göre ise ya veya hem değil var yok tüm bütün başka diğer sadece yalnız ancak yani çünkü ayrıca üzere diye eğer nasıl neden hangi bazı birkaç birçok pek artık bile the and or of to in is it for with on at by an a').split(' ').forEach(function(w){stopSet[w]=1;});
-  var settings={words:true,phrases:true,sentences:true,cross:true,stop:true,minLen:4,minCount:3};
+  var ignoreStop=true;
   var groups=[];
 
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -12369,7 +12354,10 @@ window.fetch=function(url,opts){
     return out;
   }
   function keyOf(t,i,n){var a=[];for(var k=0;k<n;k++)a.push(t[i+k].w);return a.join(' ');}
-  function mine(t,minN,maxN,minCount){
+  function isNum(w){return /^[0-9]{2,}$/.test(w);}
+  function isStop(w){return ignoreStop&&stopSet[w];}
+
+  function mineWithin(t,minN,maxN,minCount){
     var res=[];
     for(var n=maxN;n>=minN;n--){
       var map={};
@@ -12385,7 +12373,7 @@ window.fetch=function(url,opts){
     }
     return res;
   }
-  function crossMine(tA,tB,minN,maxN){
+  function mineCross(tA,tB,minN,maxN){
     var res=[];
     for(var n=maxN;n>=minN;n--){
       var mA={},mB={};
@@ -12394,7 +12382,8 @@ window.fetch=function(url,opts){
       Object.keys(mA).forEach(function(k){
         if(!mB[k])return;
         for(var j=0;j<res.length;j++){
-          if(res[j].n>n&&(' '+res[j].key+' ').indexOf(' '+k+' ')!==-1)return;
+          var r=res[j];
+          if(r.n>n&&(' '+r.key+' ').indexOf(' '+k+' ')!==-1&&r.a.length>=mA[k].length&&r.b.length>=mB[k].length)return;
         }
         res.push({key:k,n:n,a:mA[k],b:mB[k]});
       });
@@ -12402,8 +12391,13 @@ window.fetch=function(url,opts){
     return res;
   }
   function spans(t,idxs,n){return idxs.map(function(i){return{s:t[i].s,e:t[i+n-1].e};});}
-  function gid(cls,label){var g={id:'g'+groups.length,cls:cls,label:label,ca:0,cb:0};groups.push(g);return g;}
-  function mark(marks,sp,pri,cls,g){sp.forEach(function(s){marks.push({s:s.s,e:s.e,pri:pri,cls:cls,g:g.id});});}
+  function G(side,type,label,n,key){
+    var g={id:'g'+groups.length,side:side,type:type,label:label,n:n||1,key:key||'',ca:0,cb:0};
+    groups.push(g);return g;
+  }
+  function mark(marks,t,idxs,n,pri,cls,g){
+    idxs.forEach(function(i){marks.push({s:t[i].s,e:t[i+n-1].e,pri:pri,cls:cls,g:g.id});});
+  }
 
   function analyze(){
     var elA=$('td-input-new'),elB=$('td-input-old');
@@ -12414,14 +12408,79 @@ window.fetch=function(url,opts){
     groups=[];
     var mA=[],mB=[];
 
-    /* — kelime tekrarı — */
-    if(settings.words){
+    /* ── ÇAPRAZ: sayılar (ISBN, sayfa, yıl…) ── */
+    (function(){
+      var na={},nb={};
+      tA.forEach(function(tk,i){if(isNum(tk.w))(na[tk.w]=na[tk.w]||[]).push(i);});
+      tB.forEach(function(tk,i){if(isNum(tk.w))(nb[tk.w]=nb[tk.w]||[]).push(i);});
+      Object.keys(na).forEach(function(w){
+        if(!nb[w])return;
+        var g=G('cross','sayi',w,1,w);
+        g.ca=na[w].length;g.cb=nb[w].length;
+        mark(mA,tA,na[w],1,65,'td-mk-num',g);
+        mark(mB,tB,nb[w],1,65,'td-mk-num',g);
+      });
+    })();
+
+    /* ── ÇAPRAZ: öbekler (2+ kelime) ve cümleler ── */
+    var crossPhraseGroups=[];
+    mineCross(tA,tB,2,8).forEach(function(p){
+      var g=G('cross','obek',p.key,p.n,p.key);
+      g.ca=p.a.length;g.cb=p.b.length;
+      mark(mA,tA,p.a,p.n,70+p.n,'td-mk-cross',g);
+      mark(mB,tB,p.b,p.n,70+p.n,'td-mk-cross',g);
+      crossPhraseGroups.push(g);
+    });
+    (function(){
+      var sa={},sb={};
+      sA.forEach(function(s){(sa[s.key]=sa[s.key]||[]).push(s);});
+      sB.forEach(function(s){(sb[s.key]=sb[s.key]||[]).push(s);});
+      Object.keys(sa).forEach(function(k){
+        if(!sb[k])return;
+        var g=G('cross','cumle',sa[k][0].label,sa[k][0].key.split(' ').length,k);
+        g.ca=sa[k].length;g.cb=sb[k].length;
+        sa[k].forEach(function(s){mA.push({s:s.s,e:s.e,pri:90,cls:'td-mk-cross',g:g.id});});
+        sb[k].forEach(function(s){mB.push({s:s.s,e:s.e,pri:90,cls:'td-mk-cross',g:g.id});});
+        crossPhraseGroups.push(g);
+      });
+    })();
+
+    /* ── ÇAPRAZ: tek kelimeler (isimler, markalar dahil) ── */
+    (function(){
+      function wmap(t){
+        var m={};
+        t.forEach(function(tk,i){
+          if(isNum(tk.w))return;
+          if(tk.w.length<3)return;
+          if(isStop(tk.w))return;
+          (m[tk.w]=m[tk.w]||[]).push(i);
+        });
+        return m;
+      }
+      var wa=wmap(tA),wb=wmap(tB);
+      Object.keys(wa).forEach(function(w){
+        if(!wb[w])return;
+        var ca=wa[w].length,cb=wb[w].length;
+        var absorbed=false;
+        for(var j=0;j<crossPhraseGroups.length;j++){
+          var g=crossPhraseGroups[j];
+          if((' '+g.key+' ').indexOf(' '+w+' ')!==-1&&g.ca>=ca&&g.cb>=cb){absorbed=true;break;}
+        }
+        if(absorbed)return;
+        var g=G('cross','kelime',w,1,w);
+        g.ca=ca;g.cb=cb;
+        mark(mA,tA,wa[w],1,20,'td-mk-cross',g);
+        mark(mB,tB,wb[w],1,20,'td-mk-cross',g);
+      });
+    })();
+
+    /* ── AYNI METİN: tekrarlı kelimeler ── */
+    (function(){
       function wcount(t){
         var cnt={},pos={};
         t.forEach(function(tk,i){
-          if(settings.stop&&stopSet[tk.w])return;
-          if(tk.w.length<settings.minLen)return;
-          if(/^[0-9]+$/.test(tk.w))return;
+          if(isNum(tk.w)){if(tk.w.length<2)return;}
+          else{if(isStop(tk.w))return;if(tk.w.length<4)return;}
           cnt[tk.w]=(cnt[tk.w]||0)+1;(pos[tk.w]=pos[tk.w]||[]).push(i);
         });
         return{cnt:cnt,pos:pos};
@@ -12430,58 +12489,37 @@ window.fetch=function(url,opts){
       Object.keys(wa.cnt).concat(Object.keys(wb.cnt)).forEach(function(w){
         if(seen[w])return;seen[w]=1;
         var ca=wa.cnt[w]||0,cb=wb.cnt[w]||0;
-        if(ca<settings.minCount&&cb<settings.minCount)return;
-        var g=gid('word',w);
-        if(ca>=settings.minCount){g.ca=ca;mark(mA,spans(tA,wa.pos[w],1),20,'td-mk-word',g);}
-        if(cb>=settings.minCount){g.cb=cb;mark(mB,spans(tB,wb.pos[w],1),20,'td-mk-word',g);}
+        if(ca<2&&cb<2)return;
+        var g=G('rep','kelime',w,1,w);
+        if(ca>=2){g.ca=ca;mark(mA,tA,wa.pos[w],1,30,'td-mk-word',g);}
+        if(cb>=2){g.cb=cb;mark(mB,tB,wb.pos[w],1,30,'td-mk-word',g);}
       });
-    }
-    /* — öbek tekrarı — */
-    if(settings.phrases){
-      var pa=mine(tA,3,6,2),pb=mine(tB,3,6,2),pseen={};
+    })();
+
+    /* ── AYNI METİN: tekrarlı öbek + cümle ── */
+    (function(){
+      var pa=mineWithin(tA,2,6,2),pb=mineWithin(tB,2,6,2),seen={};
       pa.concat(pb).forEach(function(p){
         var kk=p.n+'|'+p.key;
-        if(pseen[kk])return;pseen[kk]=1;
+        if(seen[kk])return;seen[kk]=1;
         var ga=null,gb=null;
         pa.forEach(function(x){if(x.key===p.key&&x.n===p.n)ga=x;});
         pb.forEach(function(x){if(x.key===p.key&&x.n===p.n)gb=x;});
-        var g=gid('phrase',p.key);
-        if(ga){g.ca=ga.count;mark(mA,spans(tA,ga.idxs,ga.n),40+p.n,'td-mk-phrase',g);}
-        if(gb){g.cb=gb.count;mark(mB,spans(tB,gb.idxs,gb.n),40+p.n,'td-mk-phrase',g);}
+        var g=G('rep','obek',p.key,p.n,p.key);
+        if(ga){g.ca=ga.count;mark(mA,tA,ga.idxs,ga.n,40+p.n,'td-mk-rep',g);}
+        if(gb){g.cb=gb.count;mark(mB,tB,gb.idxs,gb.n,40+p.n,'td-mk-rep',g);}
       });
-    }
-    /* — cümle tekrarı — */
-    if(settings.sentences){
       function smap(list){var m={};list.forEach(function(s){(m[s.key]=m[s.key]||[]).push(s);});return m;}
       var sa=smap(sA),sb=smap(sB),sseen={};
       Object.keys(sa).concat(Object.keys(sb)).forEach(function(k){
         if(sseen[k])return;sseen[k]=1;
         var la=sa[k]||[],lb=sb[k]||[];
         if(la.length<2&&lb.length<2)return;
-        var g=gid('sentence',(la[0]||lb[0]).label);
-        if(la.length>=2){g.ca=la.length;la.forEach(function(s){mA.push({s:s.s,e:s.e,pri:60,cls:'td-mk-sentence',g:g.id});});}
-        if(lb.length>=2){g.cb=lb.length;lb.forEach(function(s){mB.push({s:s.s,e:s.e,pri:60,cls:'td-mk-sentence',g:g.id});});}
+        var g=G('rep','cumle',(la[0]||lb[0]).label,(la[0]||lb[0]).key.split(' ').length,k);
+        if(la.length>=2){g.ca=la.length;la.forEach(function(s){mA.push({s:s.s,e:s.e,pri:55,cls:'td-mk-rep',g:g.id});});}
+        if(lb.length>=2){g.cb=lb.length;lb.forEach(function(s){mB.push({s:s.s,e:s.e,pri:55,cls:'td-mk-rep',g:g.id});});}
       });
-    }
-    /* — çapraz: ortak cümle + öbek — */
-    if(settings.cross&&tA.length&&tB.length){
-      var csA={},csB={};
-      sA.forEach(function(s){(csA[s.key]=csA[s.key]||[]).push(s);});
-      sB.forEach(function(s){(csB[s.key]=csB[s.key]||[]).push(s);});
-      Object.keys(csA).forEach(function(k){
-        if(!csB[k])return;
-        var g=gid('cross',csA[k][0].label);
-        g.ca=csA[k].length;g.cb=csB[k].length;
-        csA[k].forEach(function(s){mA.push({s:s.s,e:s.e,pri:70,cls:'td-mk-cross-sentence',g:g.id});});
-        csB[k].forEach(function(s){mB.push({s:s.s,e:s.e,pri:70,cls:'td-mk-cross-sentence',g:g.id});});
-      });
-      crossMine(tA,tB,3,8).forEach(function(p){
-        var g=gid('cross',p.key);
-        g.ca=p.a.length;g.cb=p.b.length;
-        mark(mA,spans(tA,p.a,p.n),30+p.n,'td-mk-cross',g);
-        mark(mB,spans(tB,p.b,p.n),30+p.n,'td-mk-cross',g);
-      });
-    }
+    })();
 
     renderView($('td-view-new'),textA,mA);
     renderView($('td-view-old'),textB,mB);
@@ -12491,23 +12529,22 @@ window.fetch=function(url,opts){
 
   function renderView(el,text,marks){
     if(!el)return;
-    if(!text.trim()){el.innerHTML='<div class="td-empty">Metin yapıştırıldığında tekrarlar burada renkli olarak görünür.</div>';return;}
-    var n=text.length,pri=new Array(n),cls=new Array(n),gidA=new Array(n),i;
+    if(!text.trim()){el.innerHTML='<div class="td-empty">Metin yapıştırıldığında sonuçlar burada renkli görünür.</div>';return;}
+    var n=text.length,pri=new Array(n),cls=new Array(n),gid=new Array(n),i;
     for(i=0;i<n;i++)pri[i]=0;
     marks.forEach(function(m){
-      for(var k=m.s;k<m.e;k++){if(m.pri>=pri[k]){pri[k]=m.pri;cls[k]=m.cls;gidA[k]=m.g;}}
+      for(var k=m.s;k<m.e;k++){if(m.pri>=pri[k]){pri[k]=m.pri;cls[k]=m.cls;gid[k]=m.g;}}
     });
     var html='';i=0;
     while(i<n){
       var c=cls[i]||null,j=i+1;
-      while(j<n&&(cls[j]||null)===c&&(!c||gidA[j]===gidA[i]))j++;
+      while(j<n&&(cls[j]||null)===c&&(!c||gid[j]===gid[i]))j++;
       var chunk=esc(text.slice(i,j)).replace(/\n/g,'<br>');
-      html+=c?'<span class="td-mk '+c+'" data-tdg="'+gidA[i]+'">'+chunk+'</span>':chunk;
+      html+=c?'<span class="td-mk '+c+'" data-tdg="'+gid[i]+'">'+chunk+'</span>':chunk;
       i=j;
     }
     el.innerHTML=html;
   }
-
   function flagged(marks,text){
     if(!text.length)return 0;
     var arr=new Array(text.length).fill(0);
@@ -12516,62 +12553,79 @@ window.fetch=function(url,opts){
     return c/text.length;
   }
   function updateStats(textA,textB,tA,tB,mA,mB){
-    var uA={},uB={};tA.forEach(function(t){uA[t.w]=1;});tB.forEach(function(t){uB[t.w]=1;});
     var fA=flagged(mA,textA),fB=flagged(mB,textB);
-    var nw=groups.filter(function(g){return g.cls==='word';}).length;
-    var np=groups.filter(function(g){return g.cls==='phrase';}).length;
-    var ns=groups.filter(function(g){return g.cls==='sentence';}).length;
-    var nc=groups.filter(function(g){return g.cls==='cross';}).length;
+    var cross=groups.filter(function(g){return g.side==='cross';});
+    var rep=groups.filter(function(g){return g.side==='rep';});
+    var sayi=cross.filter(function(g){return g.type==='sayi';}).length;
     function set(id,v){var e=$(id);if(e)e.textContent=v;}
-    set('td-s-new',tA.length);set('td-s-new-sub',Object.keys(uA).length+' benzersiz · %'+Math.round(fA*100)+' işaretli');
-    set('td-s-old',tB.length);set('td-s-old-sub',Object.keys(uB).length+' benzersiz · %'+Math.round(fB*100)+' işaretli');
-    set('td-s-groups',groups.length);
-    set('td-s-groups-sub',nw+' kelime · '+np+' öbek · '+ns+' cümle · '+nc+' ortak');
-    set('td-meta-new',tA.length+' kelime · '+textA.length+' karakter');
-    set('td-meta-old',tB.length+' kelime · '+textB.length+' karakter');
-    set('td-flag-new',textA.trim()?'%'+Math.round(fA*100)+' işaretli':'');
-    set('td-flag-old',textB.trim()?'%'+Math.round(fB*100)+' işaretli':'');
-    var risk=$('td-s-risk'),rsub=$('td-s-risk-sub');
-    if(risk){
-      if(!textA.trim()&&!textB.trim()){risk.textContent='—';risk.style.color='';if(rsub)rsub.textContent='metin bekleniyor';}
+    set('td-s-new',tA.length);set('td-s-new-sub','%'+Math.round(fA*100)+' işaretli');
+    set('td-s-old',tB.length);set('td-s-old-sub','%'+Math.round(fB*100)+' işaretli');
+    set('td-meta-new',tA.length+' kelime');
+    set('td-meta-old',tB.length+' kelime');
+    set('td-flag-new',textA.trim()?'%'+Math.round(fA*100):'');
+    set('td-flag-old',textB.trim()?'%'+Math.round(fB*100):'');
+    set('td-c-cross',cross.length);
+    set('td-c-rep',rep.length);
+    var res=$('td-s-res'),sub=$('td-s-res-sub');
+    if(res){
+      if(!textA.trim()&&!textB.trim()){res.textContent='—';res.style.color='';if(sub)sub.textContent='metin bekleniyor';}
       else{
-        var score=Math.max(fA,fB)+nc*0.03;
         var label,color;
-        if(groups.length===0){label='TEMİZ ✓';color='#34d399';}
-        else if(score<0.12){label='HAFİF';color='#fbbf24';}
-        else if(score<0.28){label='ORTA ⚠';color='#ff6b35';}
-        else{label='YOĞUN ✗';color='#ff3366';}
-        risk.textContent=label;risk.style.color=color;
-        if(rsub)rsub.textContent=nc+' ortak içerik · '+groups.length+' grup';
+        if(cross.length===0&&rep.length===0){label='TEMİZ ✓';color='#34d399';}
+        else if(sayi>0||cross.length>=6){label='YOĞUN';color='#ff3366';}
+        else if(cross.length>0){label='ORTAK VAR';color='#fbbf24';}
+        else{label='TEKRAR VAR';color='#fbbf24';}
+        res.textContent=label;res.style.color=color;
+        if(sub)sub.textContent=cross.length+' ortak · '+rep.length+' tekrar';
       }
     }
   }
-
   function fmtCount(g){
-    if(g.cls==='cross')return 'Y×'+g.ca+' · M×'+g.cb;
     var p=[];
     if(g.ca)p.push('Y×'+g.ca);
     if(g.cb)p.push('M×'+g.cb);
     return p.join(' · ')||('×'+(g.ca+g.cb));
   }
+  function typeChip(g){
+    var map={sayi:'SAYI',obek:'ÖBEK',cumle:'CÜMLE',kelime:'KELİME'};
+    var cls;
+    if(g.side==='cross')cls=(g.type==='sayi')?'tc-num':'tc-cross';
+    else cls=(g.type==='kelime')?'tc-word':'tc-rep';
+    return '<span class="td-tc '+cls+'">'+map[g.type]+'</span>';
+  }
   function renderLists(){
-    var defs=[['word','td-list-words','td-c-words','Tekrarlı kelime yok'],['phrase','td-list-phrases','td-c-phrases','Tekrarlı öbek yok'],['sentence','td-list-sentences','td-c-sentences','Tekrarlı cümle yok'],['cross','td-list-cross','td-c-cross','İki metin arası ortak içerik yok']];
-    defs.forEach(function(d){
-      var box=$(d[1]),cnt=$(d[2]);
-      if(!box)return;
-      var list=groups.filter(function(g){return g.cls===d[0];});
-      list.sort(function(a,b){return (b.ca+b.cb)-(a.ca+a.cb);});
-      if(cnt)cnt.textContent=list.length;
-      if(!list.length){box.innerHTML='<div class="td-list-empty">'+d[3]+'</div>';return;}
+    var cross=groups.filter(function(g){return g.side==='cross';});
+    var rep=groups.filter(function(g){return g.side==='rep';});
+    function weight(g){
+      if(g.side==='cross'){
+        if(g.type==='sayi')return 0;
+        if(g.type==='cumle')return 1;
+        if(g.type==='obek')return 2;
+        return 3;
+      }
+      if(g.type==='cumle')return 0;
+      if(g.type==='obek')return 1;
+      return 2;
+    }
+    function sortFn(a,b){
+      var w=weight(a)-weight(b);
+      if(w)return w;
+      if(a.n!==b.n)return b.n-a.n;
+      return (b.ca+b.cb)-(a.ca+a.cb);
+    }
+    cross.sort(sortFn);rep.sort(sortFn);
+    function fill(boxId,list,emptyMsg){
+      var box=$(boxId);if(!box)return;
+      if(!list.length){box.innerHTML='<div class="td-list-empty">'+emptyMsg+'</div>';return;}
       box.innerHTML=list.map(function(g){
         var lbl=g.label.length>90?g.label.slice(0,90)+'…':g.label;
-        return '<button type="button" class="td-item td-item-'+g.cls+'" data-g="'+g.id+'" title="'+esc(g.label)+'">'+
-          '<span class="td-item-label">'+esc(lbl)+'</span><span class="td-item-count">'+fmtCount(g)+'</span></button>';
+        return '<button type="button" class="td-item" data-g="'+g.id+'" title="'+esc(g.label)+'">'+
+          typeChip(g)+'<span class="td-item-label">'+esc(lbl)+'</span><span class="td-item-count">'+fmtCount(g)+'</span></button>';
       }).join('');
-    });
+    }
+    fill('td-list-cross',cross,'İki metin arası ortak içerik yok');
+    fill('td-list-rep',rep,'Aynı metinde tekrar yok');
   }
-
-  function renderViewSafe(){}
   function pulse(gidVal){
     var hits=root.querySelectorAll('[data-tdg="'+gidVal+'"]');
     if(!hits.length)return;
@@ -12583,58 +12637,48 @@ window.fetch=function(url,opts){
     var it=e.target.closest?e.target.closest('.td-item'):null;
     if(it)pulse(it.dataset.g);
   });
-
   function flash(btn,txt){
     if(!btn)return;
     var old=btn.textContent;btn.textContent=txt;btn.disabled=true;
     setTimeout(function(){btn.textContent=old;btn.disabled=false;},1100);
   }
   function report(){
-    var lines=['TEKRAR DENETLEYİCİ RAPORU','Tarih: '+new Date().toLocaleString('tr-TR'),''];
-    var metaN=$('td-meta-new'),metaO=$('td-meta-old');
-    lines.push('Yeni açıklama: '+(metaN?metaN.textContent:''));
-    lines.push('Mevcut açıklama: '+(metaO?metaO.textContent:''));
-    lines.push('Durum: '+($('td-s-risk')?$('td-s-risk').textContent:''));
-    var names={word:'TEKRARLI KELİMELER',phrase:'TEKRARLI ÖBEKLER',sentence:'TEKRARLI CÜMLELER',cross:'İKİ METİNDE ORTAK'};
-    ['word','phrase','sentence','cross'].forEach(function(c){
-      var list=groups.filter(function(g){return g.cls===c;});
-      lines.push('','— '+names[c]+' ('+list.length+') —');
+    var lines=['TEKRAR DENETLEYİCİ v2 RAPORU','Tarih: '+new Date().toLocaleString('tr-TR'),''];
+    var mn=$('td-meta-new'),mo=$('td-meta-old');
+    lines.push('Yeni açıklama: '+(mn?mn.textContent:''));
+    lines.push('Mevcut açıklama: '+(mo?mo.textContent:''));
+    lines.push('Durum: '+($('td-s-res')?$('td-s-res').textContent:''));
+    [['cross','İKİ METİNDE ORTAK'],['rep','AYNI METİNDE TEKRAR']].forEach(function(sec){
+      var list=groups.filter(function(g){return g.side===sec[0];});
+      lines.push('','— '+sec[1]+' ('+list.length+') —');
       if(!list.length)lines.push('(yok)');
-      list.forEach(function(g){lines.push('• '+g.label+'  ['+fmtCount(g)+']');});
+      list.forEach(function(g){lines.push('• ['+g.type.toUpperCase()+'] '+g.label+'  ['+fmtCount(g)+']');});
     });
     var txt=lines.join('\n');
     var done=function(){flash($('td-report'),'✓ Kopyalandı');};
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}
-    else fallback();
     function fallback(){
       var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
       document.body.appendChild(ta);ta.select();
       try{document.execCommand('copy');done();}catch(e){}
       ta.remove();
     }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fallback);}
+    else fallback();
   }
-
-  /* kontroller */
   var deb=null;
-  function schedule(){clearTimeout(deb);deb=setTimeout(analyze,350);}
+  function schedule(){clearTimeout(deb);deb=setTimeout(analyze,300);}
   ['td-input-new','td-input-old'].forEach(function(id){
     var el=$(id);if(!el)return;
     el.addEventListener('input',schedule);
     el.addEventListener('paste',function(){setTimeout(analyze,60);});
   });
-  [['td-t-words','words'],['td-t-phrases','phrases'],['td-t-sentences','sentences'],['td-t-cross','cross'],['td-t-stop','stop']].forEach(function(p){
-    var el=$(p[0]);if(!el)return;
-    el.addEventListener('change',function(){settings[p[1]]=el.checked;analyze();});
-  });
-  var ml=$('td-minlen'),mc=$('td-mincount');
-  if(ml)ml.addEventListener('change',function(){settings.minLen=parseInt(ml.value,10);analyze();});
-  if(mc)mc.addEventListener('change',function(){settings.minCount=parseInt(mc.value,10);analyze();});
+  var st=$('td-t-stop');
+  if(st)st.addEventListener('change',function(){ignoreStop=st.checked;analyze();});
   var run=$('td-run');if(run)run.addEventListener('click',function(){analyze();flash(run,'✓ Analiz edildi');});
   var clr=$('td-clear');if(clr)clr.addEventListener('click',function(){
     var a=$('td-input-new'),b=$('td-input-old');
     if(a)a.innerHTML='';if(b)b.innerHTML='';analyze();
   });
   var rep=$('td-report');if(rep)rep.addEventListener('click',report);
-
   analyze();
 })();</script><!--TD-PATCH:JS-END-->
