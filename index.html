@@ -12213,145 +12213,161 @@ window.fetch=function(url,opts){
     setup('input1',1);setup('input2',2);
   }catch(e){}
 })();</script>
-<script>/*tk-repeat-v1*/(function tkFeature(){
+<script>/*tk-repeat-v2*/(function tkFeature(){
   try{
-    if(window.__tkRepeat)return;
-    /* ---------- ANALİZ (saf metin) ---------- */
-    var TOKRE=/[\p{L}\p{N}]+(?:['\u2019][\p{L}\p{N}]+)*/gu;
-    function low(s){return String(s).toLocaleLowerCase('tr-TR')}
-    var STOP={};
-    ('ve veya ile bir bu \u015fu o i\u00e7in gibi olan olarak da de ki mi m\u0131 mu m\u00fc \u00e7ok daha en her hem ya ama fakat ise ancak kadar sonra \u00f6nce g\u00f6re di\u011fer t\u00fcm b\u00fct\u00fcn bir\u00e7ok baz\u0131 ne nas\u0131l hangi sadece yaln\u0131zca ayr\u0131ca \u00fczerinde i\u00e7inde aras\u0131nda olur olup olmas\u0131 kendi taraf\u0131ndan \u00fczere bile b\u00f6ylece ayr\u0131 iki \u00fc\u00e7 d\u00f6rt be\u015f bunlar \u015funlar onlar bunu \u015funu onu bunun sayesinde yani \u00e7\u00fcnk\u00fc e\u011fer hi\u00e7 art\u0131k zaten').split(' ').forEach(function(w){STOP[w]=1});
-    function stemOf(b){return b.length>6?b.slice(0,6):b}
-    function tokenize(F){
-      var out=[],m;TOKRE.lastIndex=0;
-      while((m=TOKRE.exec(F))){
-        var raw=m[0],base=low(raw.split(/['\u2019]/)[0]);
-        out.push({s:m.index,e:m.index+raw.length,raw:raw,base:base,stem:stemOf(base),num:/^\d+$/.test(base)});
-      }
-      return out;
+    if(window.__tkCmp)return;
+  var TOKRE=/\p{N}+(?:[.,]\p{N}+)*|\p{L}+(?:['\u2019]\p{L}+)*/gu;
+  function low(s){return String(s).toLocaleLowerCase('tr-TR')}
+  var STOP={};
+  ('ve veya ile bir bu \u015fu o i\u00e7in gibi olan olarak da de ki mi m\u0131 mu m\u00fc \u00e7ok daha en her hem ya ama fakat ise ancak kadar sonra \u00f6nce g\u00f6re di\u011fer t\u00fcm b\u00fct\u00fcn bir\u00e7ok baz\u0131 ne nas\u0131l hangi sadece yaln\u0131zca ayr\u0131ca \u00fczerinde i\u00e7inde aras\u0131nda olur olup olmas\u0131 kendi taraf\u0131ndan \u00fczere bile b\u00f6ylece ayr\u0131 bunlar \u015funlar onlar bunu \u015funu onu bunun sayesinde yani \u00e7\u00fcnk\u00fc e\u011fer hi\u00e7 art\u0131k zaten').split(' ').forEach(function(w){STOP[w]=1});
+  function keyOf(b){
+    var f=b.replace(/\u00e7/g,'c').replace(/\u015f/g,'s').replace(/\u0131/g,'i').replace(/\u00f6/g,'o').replace(/\u00fc/g,'u').replace(/\u011f/g,'g');
+    f=f.replace(/g/g,'k').replace(/b/g,'p').replace(/d/g,'t');
+    return f.length>5?f.slice(0,5):f;
+  }
+  function tokenize(F){
+    var out=[],m;TOKRE.lastIndex=0;
+    while((m=TOKRE.exec(F))){
+      var raw=m[0],isNum=/^\p{N}/u.test(raw);
+      var base=isNum?raw.replace(/,/g,'.'):low(raw.split(/['\u2019]/)[0]);
+      var key=isNum?base:keyOf(base);
+      var content=isNum||(!STOP[base]&&(base.length>=3||(base.length===2&&raw===raw.toUpperCase())));
+      out.push({s:m.index,e:m.index+raw.length,raw:raw,base:base,key:key,num:isNum,content:content});
     }
-    function segmentize(F){
-      var out=[],n=F.length,start=0,i,c;
-      function push(a,b){while(a<b&&/\s/.test(F.charAt(a)))a++;while(b>a&&/\s/.test(F.charAt(b-1)))b--;if(b>a)out.push({s:a,e:b})}
-      for(i=0;i<n;i++){
-        c=F.charAt(i);
-        if(c==='\n'){push(start,i);start=i+1;continue}
-        if(c==='.'||c==='!'||c==='?'||c==='\u2026'||c===';'){
-          var nx=F.charAt(i+1);
-          var endish=(nx==='')||/[\s"'\u201d\u2019)\]]/.test(nx);
-          if(c==='.'&&endish&&/\d/.test(F.charAt(i-1))){
-            var mm=F.slice(i+1,i+5).match(/^\s*(\p{L})/u);
-            if(mm&&mm[1]===low(mm[1]))continue;
-          }
-          if(c===';'||endish){
-            var j=i+1;while(j<n&&/[.!?\u2026"'\u201d\u2019)\]]/.test(F.charAt(j)))j++;
-            push(start,j);start=j;i=j-1;
-          }
-        }else if((c==='\u2014'||c==='\u2013')&&/\s/.test(F.charAt(i-1)||' ')&&/\s/.test(F.charAt(i+1)||' ')){
-          push(start,i);start=i+1;
+    return out;
+  }
+  function segmentize(F){
+    var out=[],n=F.length,start=0,i,c;
+    function push(a,b){while(a<b&&/\s/.test(F.charAt(a)))a++;while(b>a&&/\s/.test(F.charAt(b-1)))b--;if(b>a)out.push({s:a,e:b})}
+    for(i=0;i<n;i++){
+      c=F.charAt(i);
+      if(c==='\n'){push(start,i);start=i+1;continue}
+      if(c==='.'||c==='!'||c==='?'||c==='\u2026'||c===';'){
+        var nx=F.charAt(i+1);
+        var endish=(nx==='')||/[\s"'\u201d\u2019)\]]/.test(nx);
+        if(c==='.'&&endish&&/\d/.test(F.charAt(i-1))){
+          var mm=F.slice(i+1,i+5).match(/^\s*(\p{L})/u);
+          if(mm&&mm[1]===low(mm[1]))continue;
         }
+        if(c===';'||endish){
+          var j=i+1;while(j<n&&/[.!?\u2026"'\u201d\u2019)\]]/.test(F.charAt(j)))j++;
+          push(start,j);start=j;i=j-1;
+        }
+      }else if((c==='\u2014'||c==='\u2013')&&/\s/.test(F.charAt(i-1)||' ')&&/\s/.test(F.charAt(i+1)||' ')){
+        push(start,i);start=i+1;
       }
-      push(start,n);
-      return out;
     }
-    function analyze(F,opt){
-      opt=opt||{};var TH=opt.threshold||3;
-      var toks=tokenize(F),segs=segmentize(F),p=0,k;
-      for(k=0;k<segs.length;k++){
-        var sg=segs[k];sg.toks=[];
-        while(p<toks.length&&toks[p].s<sg.s)p++;
-        var q=p;while(q<toks.length&&toks[q].s<sg.e){sg.toks.push(toks[q]);q++}
-        sg.norm=sg.toks.map(function(t){return t.base}).join(' ');
-        var cs={},cn=0;
-        sg.toks.forEach(function(t){if(!t.num&&!STOP[t.base]&&t.base.length>=3&&!cs[t.stem]){cs[t.stem]=1;cn++}});
-        var as={},an=0;
-        sg.toks.forEach(function(t){if(!as[t.stem]){as[t.stem]=1;an++}});
-        sg.cset=cs;sg.csize=cn;sg.aset=as;sg.asize=an;sg.inGroup=-1;
+    push(start,n);
+    return out;
+  }
+  function keySet(toks){var o={};toks.forEach(function(t){if(t.content)o[t.key]=1});return o}
+  function minWindow(Y,R,need){
+    var cnt={},have=0,l=0,best=null;
+    for(var r=0;r<Y.length;r++){
+      var t=Y[r];
+      if(t.content&&R[t.key]){cnt[t.key]=(cnt[t.key]||0)+1;if(cnt[t.key]===1)have++}
+      while(have===need){
+        var len=r-l+1;
+        if(!best||len<best.len)best={l:l,r:r,len:len};
+        var lt=Y[l];
+        if(lt.content&&R[lt.key]){cnt[lt.key]--;if(cnt[lt.key]===0)have--}
+        l++;
       }
-      /* cümle grupları */
-      var par=segs.map(function(_,i){return i});
-      function find(x){while(par[x]!==x){par[x]=par[par[x]];x=par[x]}return x}
-      function uni(a,b){a=find(a);b=find(b);if(a!==b)par[Math.max(a,b)]=Math.min(a,b)}
-      function jac(a,b){var inter=0,key;for(key in a.cset)if(b.cset[key])inter++;var un=a.csize+b.csize-inter;return un?inter/un:0}
-      function jacAll(a,b){var inter=0,key;for(key in a.aset)if(b.aset[key])inter++;var un=a.asize+b.asize-inter;return un?inter/un:0}
-      for(var a=0;a<segs.length;a++){
-        if(segs[a].toks.length<4)continue;
-        for(var b=a+1;b<segs.length;b++){
-          if(segs[b].toks.length<4)continue;
-          if(segs[a].norm===segs[b].norm)uni(a,b);
-          else if(segs[a].csize>=4&&segs[b].csize>=4&&jac(segs[a],segs[b])>=0.7)uni(a,b);
-          else if(segs[a].toks.length>=5&&segs[b].toks.length>=5&&jacAll(segs[a],segs[b])>=0.85)uni(a,b);
+    }
+    return best;
+  }
+  function runs(Xt,Xsegs,Yt,Yset,minShared){
+    var out=[],p=0;
+    Xsegs.forEach(function(sg){
+      var arr=[];
+      while(p<Xt.length&&Xt[p].s<sg.s)p++;
+      var q=p;while(q<Xt.length&&Xt[q].s<sg.e){arr.push(Xt[q]);q++}
+      var n=arr.length,sh=arr.map(function(t){return t.content&&!!Yset[t.key]}),i=0;
+      while(i<n){
+        if(!sh[i]){i++;continue}
+        var end=i,j=i+1,bridge=0,gap=0;
+        while(j<n){
+          if(sh[j]){end=j;bridge=0;j++;continue}
+          if(!arr[j].content){if(bridge>=2)break;bridge++;j++;continue}
+          if(gap<1&&j+1<n&&sh[j+1]){gap++;j++;continue}
+          break;
         }
+        var a=i;
+        while(a<=end){
+          if(!sh[a]){a++;continue}
+          var R={},rn=0,lastOk=-1,okW=null,okRn=0;
+          for(var k=a;k<=end;k++){
+            if(!sh[k])continue;
+            var key=arr[k].key;
+            if(!R[key]){
+              R[key]=1;rn++;
+              var w=minWindow(Yt,R,rn);
+              if(!w||w.len>rn+3){delete R[key];rn--;break}
+              lastOk=k;okW=w;okRn=rn;
+            }else lastOk=k;
+          }
+          if(lastOk>=0&&okRn>=minShared){
+            out.push({xs:arr[a].s,xe:arr[lastOk].e,ys:Yt[okW.l].s,ye:Yt[okW.r].e});
+            a=lastOk+1;
+          }else a++;
+        }
+        i=end+1;
       }
-      var gmap={},gl=[];
-      for(a=0;a<segs.length;a++){
-        if(segs[a].toks.length<4)continue;
-        var r=find(a);(gmap[r]=gmap[r]||[]).push(a);
-      }
-      Object.keys(gmap).map(Number).sort(function(x,y){return x-y}).forEach(function(r){
-        var mem=gmap[r];if(mem.length<2)return;
-        var exact=mem.every(function(i){return segs[i].norm===segs[mem[0]].norm});
-        var gi=gl.length;
-        mem.forEach(function(i){segs[i].inGroup=gi});
-        gl.push({exact:exact,color:gi%6,count:mem.length,text:F.slice(segs[mem[0]].s,segs[mem[0]].e),spans:mem.map(function(i){return {s:segs[i].s,e:segs[i].e}})});
-      });
-      /* art arda aynı kelime */
-      var cons=[],i=0;
-      while(i<toks.length-1){
-        var t=toks[i],u=toks[i+1];
-        if(!t.num&&t.base.length>=2&&t.base===u.base&&/^[\s,;:()"\u201c\u201d'\u2019\-\u2013\u2014]*$/.test(F.slice(t.e,u.s))&&F.slice(t.e,u.s).indexOf('\n')<0){
-          var j2=i+1;
-          while(j2+1<toks.length&&toks[j2+1].base===t.base&&/^[\s,;:()"\u201c\u201d'\u2019\-\u2013\u2014]*$/.test(F.slice(toks[j2].e,toks[j2+1].s))&&F.slice(toks[j2].e,toks[j2+1].s).indexOf('\n')<0)j2++;
-          cons.push({s:t.s,e:toks[j2].e,text:F.slice(t.s,toks[j2].e),len:j2-i+1});
-          i=j2+1;
-        }else i++;
-      }
-      /* sık kelimeler (grup cümleleri hariç) */
-      var inSkip=function(t){for(var x=0;x<segs.length;x++){if(segs[x].inGroup>=0&&t.s>=segs[x].s&&t.s<segs[x].e)return true}return false};
-      var wm={};
+    });
+    return out;
+  }
+  function mergeIv(list){
+    list.sort(function(a,b){return a.s-b.s});
+    var out=[];
+    list.forEach(function(v){var l=out[out.length-1];if(l&&v.s<=l.e)l.e=Math.max(l.e,v.e);else out.push({s:v.s,e:v.e})});
+    return out;
+  }
+  function compare(A,B,opt){
+    opt=opt||{};var MS=opt.minShared||3;
+    var ta=tokenize(A),tb=tokenize(B);
+    var ka=keySet(ta),kb=keySet(tb);
+    var sa=segmentize(A),sb=segmentize(B);
+    var cands=[];
+    runs(ta,sa,tb,kb,MS).forEach(function(r){cands.push({a:{s:r.xs,e:r.xe},b:{s:r.ys,e:r.ye}})});
+    runs(tb,sb,ta,ka,MS).forEach(function(r){cands.push({a:{s:r.ys,e:r.ye},b:{s:r.xs,e:r.xe}})});
+    var par=cands.map(function(_,i){return i});
+    function find(x){while(par[x]!==x){par[x]=par[par[x]];x=par[x]}return x}
+    function ov(x,y){return x.s<y.e&&y.s<x.e}
+    for(var i=0;i<cands.length;i++)for(var j=i+1;j<cands.length;j++){
+      if(ov(cands[i].a,cands[j].a)||ov(cands[i].b,cands[j].b)){var ri=find(i),rj=find(j);if(ri!==rj)par[Math.max(ri,rj)]=Math.min(ri,rj)}
+    }
+    var gm={};
+    cands.forEach(function(c,i){var r=find(i);(gm[r]=gm[r]||[]).push(c)});
+    var cl=Object.keys(gm).map(function(r){
+      var g=gm[r],a=mergeIv(g.map(function(c){return {s:c.a.s,e:c.a.e}})),b=mergeIv(g.map(function(c){return {s:c.b.s,e:c.b.e}}));
+      return {a:a,b:b};
+    });
+    cl.sort(function(x,y){return x.a[0].s-y.a[0].s});
+    cl.forEach(function(c,i){c.color=i%6;c.aText=A.slice(c.a[0].s,c.a[0].e);c.bText=B.slice(c.b[0].s,c.b[0].e)});
+    function covered(iv,t){for(var i=0;i<iv.length;i++){if(t.s>=iv[i].s&&t.s<iv[i].e)return true}return false}
+    var allA=[],allB=[];cl.forEach(function(c){allA=allA.concat(c.a);allB=allB.concat(c.b)});
+    var wm={};
+    function addW(toks,Oset,iv,side){
       toks.forEach(function(t){
-        if(t.num||t.base.length<4||STOP[t.base]||inSkip(t))return;
-        var o=wm[t.stem]=wm[t.stem]||{count:0,spans:[],forms:{}};
-        o.count++;o.spans.push({s:t.s,e:t.e});o.forms[t.base]=(o.forms[t.base]||0)+1;
+        if(!t.content||!Oset[t.key])return;
+        var o=wm[t.key]=wm[t.key]||{forms:{},order:[],aSp:[],bSp:[],aN:0,bN:0};
+        if(!o.forms[t.base]){o.forms[t.base]=t.raw;o.order.push(t.base)}
+        if(side==='a')o.aN++;else o.bN++;
+        if(!covered(iv,t))(side==='a'?o.aSp:o.bSp).push({s:t.s,e:t.e});
       });
-      var words=Object.keys(wm).map(function(key){
-        var o=wm[key],fl=[],f;for(f in o.forms)fl.push([f,o.forms[f]]);
-        fl.sort(function(x,y){return y[1]-x[1]});
-        return {label:fl.slice(0,3).map(function(x){return x[0]}).join(' / '),count:o.count,spans:o.spans};
-      }).filter(function(w){return w.count>=TH}).sort(function(x,y){return y.count-x.count||x.spans[0].s-y.spans[0].s});
-      /* tekrarlı ifadeler (3 kelime, grup cümleleri hariç) */
-      var gm={};
-      segs.forEach(function(sg,si){
-        if(sg.inGroup>=0)return;
-        var tk=sg.toks;
-        for(var x=0;x+2<tk.length;x++){
-          var tri=[tk[x],tk[x+1],tk[x+2]],cc=0;
-          tri.forEach(function(t){if(!t.num&&!STOP[t.base]&&t.base.length>=3)cc++});
-          if(cc<2)continue;
-          var key=tri.map(function(t){return t.stem}).join(' ');
-          (gm[key]=gm[key]||[]).push({si:si,i:x});
-        }
-      });
-      var ivs=[];
-      Object.keys(gm).forEach(function(key){
-        var ps=gm[key].slice().sort(function(a1,b1){return a1.si-b1.si||a1.i-b1.i}),kept=[];
-        ps.forEach(function(pp){var last=kept[kept.length-1];if(!last||last.si!==pp.si||pp.i>=last.i+3)kept.push(pp)});
-        if(kept.length>=2)kept.forEach(function(pp){ivs.push({si:pp.si,a:pp.i,b:pp.i+2})});
-      });
-      ivs.sort(function(x,y){return x.si-y.si||x.a-y.a});
-      var merged=[];
-      ivs.forEach(function(v){var last=merged[merged.length-1];if(last&&last.si===v.si&&v.a<=last.b)last.b=Math.max(last.b,v.b);else merged.push({si:v.si,a:v.a,b:v.b})});
-      var pm={},phr=[];
-      merged.forEach(function(v){
-        var tk=segs[v.si].toks,key=tk.slice(v.a,v.b+1).map(function(t){return t.stem}).join(' ');
-        var sp={s:tk[v.a].s,e:tk[v.b].e};
-        if(!pm[key]){pm[key]={text:F.slice(sp.s,sp.e),count:0,spans:[]};phr.push(pm[key])}
-        pm[key].count++;pm[key].spans.push(sp);
-      });
-      phr.sort(function(x,y){return x.spans[0].s-y.spans[0].s});
-      return {groups:gl,consec:cons,words:words,phrases:phr,stats:{words:toks.length,sentences:segs.filter(function(s){return s.toks.length>0}).length}};
     }
-    window.__tkRepeat={analyze:analyze};
+    addW(ta,kb,allA,'a');addW(tb,ka,allB,'b');
+    var words=Object.keys(wm).filter(function(k){return wm[k].aSp.length+wm[k].bSp.length>0}).map(function(k){
+      var o=wm[k];
+      return {label:o.order.slice(0,3).map(function(b){return o.forms[b]}).join(' / '),aN:o.aN,bN:o.bN,aSp:o.aSp,bSp:o.bSp};
+    }).sort(function(x,y){return (y.aN+y.bN)-(x.aN+x.bN)});
+    var aC=0,aS=0,bC=0,bS=0;
+    ta.forEach(function(t){if(t.content){aC++;if(kb[t.key])aS++}});
+    tb.forEach(function(t){if(t.content){bC++;if(ka[t.key])bS++}});
+    return {clusters:cl,words:words,stats:{aWords:ta.length,bWords:tb.length,aContent:aC,aShared:aS,bContent:bC,bShared:bS,aSent:sa.length,bSent:sb.length}};
+  }
+
+    window.__tkCmp={compare:compare};
     /* ---------- ARAYÜZ ---------- */
     var ed2=document.getElementById('input2');
     var tabBtnRef=document.querySelector('button.tab-btn[onclick="openTab(1)"]');
@@ -12359,7 +12375,7 @@ window.fetch=function(url,opts){
     var tab2=ed2.closest('.tab-content');if(!tab2)return;
     var canHl=!!(window.CSS&&CSS.highlights&&typeof Highlight==='function');
     var COL=['#fb923c','#f472b6','#4ade80','#60a5fa','#2dd4bf','#a3e635'];
-    var show={s:true,c:true,p:true,w:true},TH=3;
+    var show={c:true,w:true},MS=3;
     var css='.tk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}'+
       '.tk-card{min-width:0}.tk-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 6px;flex-wrap:wrap}'+
       '.tk-title{font-size:13px;font-weight:700;color:var(--text-heading)}'+
@@ -12369,26 +12385,29 @@ window.fetch=function(url,opts){
       '.tk-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--border-color);color:var(--text-input);cursor:pointer;user-select:none}'+
       '.tk-chip input{margin:0;cursor:pointer}.tk-sw{width:11px;height:11px;border-radius:3px;display:inline-block}'+
       '.tk-sel{background:var(--bg-input);color:var(--text-input);border:1px solid var(--border-color);border-radius:6px;padding:4px 6px;font-size:11px}'+
-      '.tk-sec{font-size:10.5px;font-weight:800;letter-spacing:.6px;margin:10px 0 4px;color:var(--text-main);text-transform:uppercase}'+
-      '.tk-item{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-radius:6px;cursor:pointer;font-size:12px;line-height:1.45;color:var(--text-input)}'+
-      '.tk-item:hover{background:rgba(255,255,255,.07)}.tk-dot{width:10px;height:10px;border-radius:3px;margin-top:4px;flex:none}'+
-      '.tk-tag{opacity:.65;font-size:10.5px;white-space:nowrap}.tk-list{max-height:230px;overflow-y:auto}'+
-      '.tk-note{font-size:11px;color:var(--text-main);opacity:.8;margin:2px 0 6px}';
+      '.tk-sec{font-size:10.5px;font-weight:800;letter-spacing:.6px;margin:12px 0 4px;color:var(--text-main);text-transform:uppercase}'+
+      '.tk-item{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:12px;line-height:1.5;color:var(--text-input)}'+
+      '.tk-item:hover{background:rgba(255,255,255,.07)}.tk-dot{width:11px;height:11px;border-radius:3px;margin-top:4px;flex:none}'+
+      '.tk-pair{display:flex;flex-direction:column;gap:2px;min-width:0}.tk-pair b{opacity:.6;font-weight:700;font-size:10.5px;margin-right:6px}'+
+      '.tk-tag{opacity:.65;font-size:10.5px;white-space:nowrap;margin-left:auto}'+
+      '.tk-res{margin-top:14px;border-top:1px solid var(--border-color);padding-top:6px}.tk-list{max-height:320px;overflow-y:auto}'+
+      '.tk-sum{font-size:12px;font-weight:700;color:var(--text-heading);margin:8px 0 2px}'+
+      '.tk-note{font-size:11px;color:var(--text-main);opacity:.85;margin:2px 0 6px}';
     var names=[];
     [1,2].forEach(function(ix){
-      COL.forEach(function(c,k){names.push('tk'+ix+'s'+k);css+='::highlight(tk'+ix+'s'+k+'){background-color:'+c+';color:#111}'});
-      css+='::highlight(tk'+ix+'c){background-color:#ef4444;color:#fff}::highlight(tk'+ix+'p){background-color:#c4b5fd;color:#111}'+
-        '::highlight(tk'+ix+'w){background-color:#fde047;color:#111}::highlight(tk'+ix+'f){background-color:#ffffff;color:#000}';
-      names.push('tk'+ix+'c','tk'+ix+'p','tk'+ix+'w','tk'+ix+'f');
+      COL.forEach(function(c,k){names.push('tk'+ix+'c'+k);css+='::highlight(tk'+ix+'c'+k+'){background-color:'+c+';color:#111}'});
+      css+='::highlight(tk'+ix+'w){background-color:#fde047;color:#111}::highlight(tk'+ix+'f){background-color:#ffffff;color:#000}';
+      names.push('tk'+ix+'w','tk'+ix+'f');
     });
     var st=document.createElement('style');st.textContent=css;(document.head||document.documentElement).appendChild(st);
     function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
     var btn=el('button','tab-btn','\ud83d\udd0d A\u00e7\u0131klama Teyit');btn.type='button';
     tabBtnRef.insertAdjacentElement('afterend',btn);
     var tab=el('div','tab-content');
-    tab.appendChild(el('h3',null,'A\u00e7\u0131klamalar\u0131 buraya yap\u0131\u015ft\u0131r, tekrarlar renkli g\u00f6sterilsin'));
+    tab.appendChild(el('h3',null,'Yeni a\u00e7\u0131klamay\u0131 mevcut a\u00e7\u0131klamayla kar\u015f\u0131la\u015ft\u0131r'));
+    tab.appendChild(el('div','tk-note','\u0130ki kutuya da yap\u0131\u015ft\u0131r\u0131n. \u0130kisinde de ge\u00e7en ifadeler ve kelimeler renkli g\u00f6sterilir. B\u00fcy\u00fck/k\u00fc\u00e7\u00fck harf, ek ve kelime s\u0131ras\u0131 fark etmez.'));
     var legend=el('div','tk-legend');
-    var LAYERS=[['s','#fb923c','Ayn\u0131 / \u00e7ok benzer c\u00fcmle'],['c','#ef4444','Art arda ayn\u0131 kelime'],['p','#c4b5fd','Tekrarlayan ifade (3 kelime)'],['w','#fde047','S\u0131k ge\u00e7en kelime']];
+    var LAYERS=[['c','#fb923c','Ortak ifade (e\u015fle\u015fenler ayn\u0131 renk)'],['w','#fde047','Ortak kelime']];
     LAYERS.forEach(function(L){
       var lab=el('label','tk-chip');var cb=document.createElement('input');cb.type='checkbox';cb.checked=true;
       var sw=el('span','tk-sw');sw.style.background=L[1];
@@ -12396,10 +12415,10 @@ window.fetch=function(url,opts){
       cb.addEventListener('change',function(){show[L[0]]=cb.checked;renderAll()});
       legend.appendChild(lab);
     });
-    var thLab=el('span','tk-note','Kelime e\u015fi\u011fi:');
+    var thLab=el('span','tk-note','Ortak ifade i\u00e7in en az:');
     var sel=el('select','tk-sel');
-    [2,3,4,5].forEach(function(n){var o=el('option',null,n+' ve \u00fczeri');o.value=String(n);if(n===3)o.selected=true;sel.appendChild(o)});
-    sel.addEventListener('change',function(){TH=parseInt(sel.value,10)||3;renderAll()});
+    [2,3,4].forEach(function(n){var o=el('option',null,n+' ortak kelime');o.value=String(n);if(n===3)o.selected=true;sel.appendChild(o)});
+    sel.addEventListener('change',function(){MS=parseInt(sel.value,10)||3;renderAll()});
     legend.appendChild(thLab);legend.appendChild(sel);
     tab.appendChild(legend);
     if(!canHl)tab.appendChild(el('div','tk-note','Bu taray\u0131c\u0131 metin i\u00e7inde renkli vurguyu desteklemiyor, sonu\u00e7lar a\u015fa\u011f\u0131daki listede g\u00f6sterilir.'));
@@ -12412,16 +12431,17 @@ window.fetch=function(url,opts){
       var ed=el('div','input-area tk-ed');ed.setAttribute('contenteditable','plaintext-only');ed.setAttribute('spellcheck','false');ed.setAttribute('data-ph',ph);
       root.appendChild(ed);
       var meta=el('div','meta-info');var mt=el('span','','');meta.appendChild(mt);root.appendChild(meta);
-      var list=el('div','tk-list');root.appendChild(list);
       var ab=el('div','action-buttons');var clr=el('button','','Sil');clr.type='button';ab.appendChild(clr);root.appendChild(ab);
-      var c={ix:ix,root:root,ed:ed,vd:vd,mt:mt,list:list,segs:[],timer:null};
-      clr.addEventListener('click',function(){ed.textContent='';renderCard(c)});
-      var sch=function(){if(c.timer)clearTimeout(c.timer);c.timer=setTimeout(function(){renderCard(c)},220)};
-      ['input','paste','keyup'].forEach(function(ev){ed.addEventListener(ev,sch)});
+      var c={ix:ix,root:root,ed:ed,vd:vd,mt:mt,segs:[],F:'',timer:null};
+      clr.addEventListener('click',function(){ed.textContent='';renderAll()});
+      ['input','paste','keyup'].forEach(function(ev){ed.addEventListener(ev,schedule)});
       grid.appendChild(root);cards.push(c);return c;
     }
-    makeCard(1,'Yeni \u00fcr\u00fcn a\u00e7\u0131klamas\u0131','Yeni \u00fcr\u00fcn a\u00e7\u0131klamas\u0131n\u0131 buraya yap\u0131\u015ft\u0131r');
-    makeCard(2,'Mevcut \u00fcr\u00fcn a\u00e7\u0131klamas\u0131','Mevcut \u00fcr\u00fcn a\u00e7\u0131klamas\u0131n\u0131 buraya yap\u0131\u015ft\u0131r');
+    var timer=null;
+    function schedule(){if(timer)clearTimeout(timer);timer=setTimeout(renderAll,250)}
+    var cNew=makeCard(1,'Yeni \u00fcr\u00fcn a\u00e7\u0131klamas\u0131','Yeni \u00fcr\u00fcn a\u00e7\u0131klamas\u0131n\u0131 buraya yap\u0131\u015ft\u0131r');
+    var cOld=makeCard(2,'Mevcut \u00fcr\u00fcn a\u00e7\u0131klamas\u0131','Mevcut \u00fcr\u00fcn a\u00e7\u0131klamas\u0131n\u0131 buraya yap\u0131\u015ft\u0131r');
+    var res=el('div','tk-res');var resList=el('div','tk-list');res.appendChild(resList);tab.appendChild(res);
     tab2.insertAdjacentElement('afterend',tab);
     btn.addEventListener('click',function(){
       if(typeof window.openTab==='function'){window.openTab(2)}
@@ -12452,8 +12472,8 @@ window.fetch=function(url,opts){
         CSS.highlights.set(name,h);
       }catch(e){}
     }
-    function jump(c,spans,state){
-      var sp=spans[state.i%spans.length];state.i++;
+    function jumpBox(c,sp){
+      if(!sp)return;
       var rs=toRanges(c.segs,sp.s,sp.e);if(!rs.length)return;
       try{
         var rect=rs[0].getBoundingClientRect(),er=c.ed.getBoundingClientRect();
@@ -12462,59 +12482,83 @@ window.fetch=function(url,opts){
       var nm='tk'+c.ix+'f';setHl(nm,rs,100);
       setTimeout(function(){if(canHl){try{CSS.highlights.delete(nm)}catch(e){}}},1400);
     }
-    function addItem(c,box,colorCss,text,tag,spans){
-      var it=el('div','tk-item');var dot=el('span','tk-dot');dot.style.background=colorCss;
-      var tx=el('span','',text);var tg=el('span','tk-tag',tag);
-      it.appendChild(dot);it.appendChild(tx);it.appendChild(tg);
-      var state={i:0};it.addEventListener('click',function(){jump(c,spans,state)});
-      box.appendChild(it);
-    }
-    function section(box,title){box.appendChild(el('div','tk-sec',title))}
     function clip(t,n){t=String(t).replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1)+'\u2026':t}
-    function renderCard(c){
-      c.timer=null;
-      var fl=flatten(c.ed);c.segs=fl.segs;
-      var res=window.__tkRepeat.analyze(fl.F,{threshold:TH});
-      var ix=c.ix;
-      /* vurgular */
-      names.forEach(function(nm){if(nm.indexOf('tk'+ix)===0&&canHl){try{CSS.highlights.delete(nm)}catch(e){}}});
-      if(show.s){
-        var byColor={};
-        res.groups.forEach(function(g){g.spans.forEach(function(sp){(byColor[g.color]=byColor[g.color]||[]).push.apply(byColor[g.color],toRanges(fl.segs,sp.s,sp.e))})});
-        Object.keys(byColor).forEach(function(k){setHl('tk'+ix+'s'+k,byColor[k],20)});
+    function addItem(colorCss,lines,tag,aSp,bSp){
+      var it=el('div','tk-item');var dot=el('span','tk-dot');dot.style.background=colorCss;
+      var pair=el('span','tk-pair');
+      lines.forEach(function(L){var row=el('span','');row.appendChild(el('b','',L[0]));row.appendChild(document.createTextNode(L[1]));pair.appendChild(row)});
+      var tg=el('span','tk-tag',tag);
+      it.appendChild(dot);it.appendChild(pair);it.appendChild(tg);
+      var st={i:0};
+      it.addEventListener('click',function(){
+        if(aSp&&aSp.length)jumpBox(cNew,aSp[st.i%aSp.length]);
+        if(bSp&&bSp.length)jumpBox(cOld,bSp[st.i%bSp.length]);
+        st.i++;
+      });
+      resList.appendChild(it);
+    }
+    function section(title){resList.appendChild(el('div','tk-sec',title))}
+    function verdict(c,txt,kind){
+      c.vd.textContent=txt;
+      if(kind==='none'){c.vd.style.background='transparent';c.vd.style.borderColor='transparent';c.vd.style.color=''}
+      else if(kind==='ok'){c.vd.style.background='rgba(52,211,153,.15)';c.vd.style.color='#34d399';c.vd.style.borderColor='rgba(52,211,153,.4)'}
+      else{c.vd.style.background='rgba(251,146,60,.15)';c.vd.style.color='#fb923c';c.vd.style.borderColor='rgba(251,146,60,.4)'}
+    }
+    function pct(a,b){return b?Math.round(100*a/b):0}
+    function renderAll(){
+      timer=null;
+      var fn=flatten(cNew.ed),fo=flatten(cOld.ed);
+      cNew.segs=fn.segs;cNew.F=fn.F;cOld.segs=fo.segs;cOld.F=fo.F;
+      var hasN=fn.F.trim().length>0,hasO=fo.F.trim().length>0;
+      var r=window.__tkCmp.compare(fn.F,fo.F,{minShared:MS});
+      names.forEach(function(nm){if(canHl){try{CSS.highlights.delete(nm)}catch(e){}}});
+      resList.textContent='';
+      cNew.mt.textContent='Kelime: '+r.stats.aWords+'  \u00b7  C\u00fcmle: '+r.stats.aSent;
+      cOld.mt.textContent='Kelime: '+r.stats.bWords+'  \u00b7  C\u00fcmle: '+r.stats.bSent;
+      if(!hasN||!hasO){
+        verdict(cNew,'','none');verdict(cOld,'','none');
+        resList.appendChild(el('div','tk-note',(hasN||hasO)?'Kar\u015f\u0131la\u015ft\u0131rmak i\u00e7in di\u011fer kutuya da metin yap\u0131\u015ft\u0131r\u0131n.':'Her iki kutuya da a\u00e7\u0131klamalar\u0131 yap\u0131\u015ft\u0131r\u0131n.'));
+        return;
       }
-      if(show.c){var rr=[];res.consec.forEach(function(x){rr.push.apply(rr,toRanges(fl.segs,x.s,x.e))});setHl('tk'+ix+'c',rr,40)}
-      if(show.p){var rp=[];res.phrases.forEach(function(x){x.spans.forEach(function(sp){rp.push.apply(rp,toRanges(fl.segs,sp.s,sp.e))})});setHl('tk'+ix+'p',rp,30)}
-      if(show.w){var rw=[];res.words.forEach(function(x){x.spans.forEach(function(sp){rw.push.apply(rw,toRanges(fl.segs,sp.s,sp.e))})});setHl('tk'+ix+'w',rw,10)}
-      /* liste */
-      c.list.textContent='';
-      var nS=show.s?res.groups.length:0,nC=show.c?res.consec.length:0,nP=show.p?res.phrases.length:0,nW=show.w?res.words.length:0;
-      if(show.c&&res.consec.length){
-        section(c.list,'Art arda ayn\u0131 kelime');
-        res.consec.forEach(function(x){addItem(c,c.list,'#ef4444',clip(x.text,80),x.len+' kez art arda',[{s:x.s,e:x.e}])});
+      if(show.c){
+        var ba={},bb={};
+        r.clusters.forEach(function(g){
+          g.a.forEach(function(sp){(ba[g.color]=ba[g.color]||[]).push.apply(ba[g.color],toRanges(fn.segs,sp.s,sp.e))});
+          g.b.forEach(function(sp){(bb[g.color]=bb[g.color]||[]).push.apply(bb[g.color],toRanges(fo.segs,sp.s,sp.e))});
+        });
+        Object.keys(ba).forEach(function(k){setHl('tk1c'+k,ba[k],20)});
+        Object.keys(bb).forEach(function(k){setHl('tk2c'+k,bb[k],20)});
       }
-      if(show.s&&res.groups.length){
-        section(c.list,'Ayn\u0131 / \u00e7ok benzer c\u00fcmleler');
-        res.groups.forEach(function(g){addItem(c,c.list,COL[g.color],clip(g.text,110),g.count+'\u00d7 '+(g.exact?'birebir ayn\u0131':'\u00e7ok benzer'),g.spans)});
+      if(show.w){
+        var wa=[],wb=[];
+        r.words.forEach(function(w){
+          w.aSp.forEach(function(sp){wa.push.apply(wa,toRanges(fn.segs,sp.s,sp.e))});
+          w.bSp.forEach(function(sp){wb.push.apply(wb,toRanges(fo.segs,sp.s,sp.e))});
+        });
+        setHl('tk1w',wa,10);setHl('tk2w',wb,10);
       }
-      if(show.p&&res.phrases.length){
-        section(c.list,'Tekrarlayan ifadeler');
-        res.phrases.forEach(function(x){addItem(c,c.list,'#c4b5fd',clip(x.text,90),x.count+'\u00d7',x.spans)});
+      var nC=show.c?r.clusters.length:0,nW=show.w?r.words.length:0;
+      var pa=pct(r.stats.aShared,r.stats.aContent),pb=pct(r.stats.bShared,r.stats.bContent);
+      resList.appendChild(el('div','tk-sum','Yeni a\u00e7\u0131klamadaki i\u00e7erik kelimelerinin %'+pa+'\u2019i mevcut a\u00e7\u0131klamada da ge\u00e7iyor (mevcut a\u00e7\u0131klaman\u0131n %'+pb+'\u2019i yenide)'));
+      if(!nC&&!nW){
+        verdict(cNew,'\u2705 Ortak bir \u015fey yok','ok');verdict(cOld,'\u2705 Ortak bir \u015fey yok','ok');
+        return;
       }
-      if(show.w&&res.words.length){
-        section(c.list,'S\u0131k ge\u00e7en kelimeler');
-        res.words.forEach(function(x){addItem(c,c.list,'#fde047',x.label,x.count+'\u00d7',x.spans)});
+      var parts=[];if(nC)parts.push(nC+' ortak ifade');if(nW)parts.push(nW+' ortak kelime');
+      verdict(cNew,'\u26a0\ufe0f '+parts.join(' \u00b7 '),'warn');verdict(cOld,'\u26a0\ufe0f '+parts.join(' \u00b7 '),'warn');
+      if(show.c&&r.clusters.length){
+        section('Ortak ifadeler (t\u0131klay\u0131nca iki kutuda da g\u00f6sterilir)');
+        r.clusters.forEach(function(g){
+          addItem(COL[g.color],[['Yeni',clip(g.aText,120)],['Mevcut',clip(g.bText,120)]],g.a.length+'+'+g.b.length+' yer',g.a,g.b);
+        });
       }
-      var total=nS+nC+nP+nW,hasText=fl.F.trim().length>0;
-      c.mt.textContent='Kelime: '+res.stats.words+'  \u00b7  C\u00fcmle: '+res.stats.sentences;
-      if(!hasText){c.vd.textContent='';c.vd.style.background='transparent';c.vd.style.borderColor='transparent'}
-      else if(!total){c.vd.textContent='\u2705 Tekrar bulunamad\u0131';c.vd.style.background='rgba(52,211,153,.15)';c.vd.style.color='#34d399';c.vd.style.borderColor='rgba(52,211,153,.4)'}
-      else{
-        var parts=[];if(nS)parts.push(nS+' c\u00fcmle');if(nC)parts.push(nC+' art arda');if(nP)parts.push(nP+' ifade');if(nW)parts.push(nW+' kelime');
-        c.vd.textContent='\u26a0\ufe0f '+parts.join(' \u00b7 ');c.vd.style.background='rgba(251,146,60,.15)';c.vd.style.color='#fb923c';c.vd.style.borderColor='rgba(251,146,60,.4)';
+      if(show.w&&r.words.length){
+        section('Ortak kelimeler');
+        r.words.forEach(function(w){
+          addItem('#fde047',[['',w.label]],'yeni '+w.aN+' \u00b7 mevcut '+w.bN,w.aSp,w.bSp);
+        });
       }
     }
-    function renderAll(){cards.forEach(renderCard)}
     renderAll();
   }catch(e){}
 })();</script>
